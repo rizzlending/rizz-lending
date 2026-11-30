@@ -7,6 +7,33 @@ export function breadcrumbTrail(path) {
   return trail ? [{ name: 'Home', path: '/' }, ...trail] : null;
 }
 
+// Google reads each breadcrumb's name from ListItem.name or from item.name.
+// A bare URL in `item` leaves the entry as "Unnamed item" in Search Console,
+// even though the result is valid. `item` is a Thing with `@id` and `name`
+// (the same nesting as Google's microdata example). The list's own name is
+// that trail, so the BreadcrumbList is not reported as unnamed either.
+// https://developers.google.com/search/docs/appearance/structured-data/breadcrumb
+export function breadcrumbListNode(crumbs, id) {
+  const itemListElement = (crumbs ?? [])
+    .filter((crumb) => typeof crumb?.name === 'string' && crumb.name.trim() && crumb.path)
+    .map((crumb, index) => {
+      const name = crumb.name.trim();
+      return {
+        '@type': 'ListItem',
+        position: index + 1,
+        name,
+        item: { '@id': absoluteUrl(crumb.path), name },
+      };
+    });
+  if (itemListElement.length < 2) return null;
+  return {
+    '@type': 'BreadcrumbList',
+    ...(id && { '@id': id }),
+    name: itemListElement.map((entry) => entry.name).join(' > '),
+    itemListElement,
+  };
+}
+
 export function siteJsonLd(socials) {
   const sameAs = (socials ?? []).map((social) => social.href).filter((href) => /^https?:\/\//i.test(href ?? ''));
   return {
@@ -46,11 +73,7 @@ export function siteJsonLd(socials) {
 }
 
 export function breadcrumbJsonLd(path) {
-  const trail = breadcrumbTrail(path);
-  if (!trail) return null;
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: trail.map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, name: crumb.name, item: absoluteUrl(crumb.path) })),
-  };
+  const node = breadcrumbListNode(breadcrumbTrail(path));
+  if (!node) return null;
+  return { '@context': 'https://schema.org', ...node };
 }
