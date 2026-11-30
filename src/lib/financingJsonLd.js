@@ -1,7 +1,7 @@
 import { toPlainText } from 'next-sanity';
 import { SITE_URL } from '@/data/site';
 import { FINANCING_PAGES } from '@/data/financingPages';
-import { absoluteUrl, breadcrumbTrail } from '@/lib/jsonLd';
+import { breadcrumbListNode, breadcrumbTrail } from '@/lib/jsonLd';
 
 function answerText(answer) {
   if (!answer) return '';
@@ -38,6 +38,7 @@ export function financingJsonLd(slug, page) {
   const description = page.seo?.description?.trim() || config.seoDescription;
   const image = page.pageBuilder?.find((block) => block.image?.asset?.url)?.image.asset.url || config.image;
   const faqs = faqEntities(page);
+  const breadcrumb = breadcrumbListNode(breadcrumbTrail(`/${slug}`), `${url}#breadcrumb`);
 
   const graph = [
     {
@@ -48,19 +49,10 @@ export function financingJsonLd(slug, page) {
       description,
       isPartOf: { '@id': `${SITE_URL}/#website` },
       about: { '@id': `${url}#loan` },
-      breadcrumb: { '@id': `${url}#breadcrumb` },
+      ...(breadcrumb && { breadcrumb: { '@id': `${url}#breadcrumb` } }),
       ...(image && { primaryImageOfPage: { '@type': 'ImageObject', url: image } }),
     },
-    {
-      '@type': 'BreadcrumbList',
-      '@id': `${url}#breadcrumb`,
-      itemListElement: (breadcrumbTrail(`/${slug}`) ?? []).map((crumb, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        name: crumb.name,
-        item: absoluteUrl(crumb.path),
-      })),
-    },
+    ...(breadcrumb ? [breadcrumb] : []),
     {
       '@type': 'LoanOrCredit',
       '@id': `${url}#loan`,

@@ -3,6 +3,7 @@ import { getBlogPost } from '@/lib/sanity';
 import BlogPost from '@/components/blogPost';
 import { sanityImage } from '@/lib/image';
 import { SITE_URL } from '@/data/site';
+import { breadcrumbListNode } from '@/lib/jsonLd';
 
 export const revalidate = 60;
 
@@ -36,6 +37,11 @@ export default async function BlogPostPage({ params }) {
   const post = await getBlogPost(slug);
   if (!post) notFound();
   const url = `${SITE_URL}/blog/${slug}`;
+  const breadcrumb = breadcrumbListNode([
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: '/blog' },
+    { name: post.title, path: `/blog/${slug}` },
+  ]);
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -50,14 +56,7 @@ export default async function BlogPostPage({ params }) {
         publisher: { '@id': `${SITE_URL}/#organization` },
         mainEntityOfPage: url,
       },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
-          { '@type': 'ListItem', position: 3, name: post.title, item: url },
-        ],
-      },
+      ...(breadcrumb ? [breadcrumb] : []),
     ],
   };
   return (
