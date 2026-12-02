@@ -54,6 +54,21 @@
     }
 }
 
+// On a page that scrolls (/apply/auction), the viewport lock above would either
+// clip the sections below or collapse this frame into a second scrollbar.
+// The frame is a normal block, sized to the step that just loaded.
+.application-frame.application-frame--document {
+    flex: none;
+    display: block;
+    height: auto;
+    iframe {
+        display: block;
+        width: 100%;
+        height: 460px;
+        flex: none;
+    }
+}
+
 // The footer is left off this page, so this line carries the phone and NMLS links.
 .application-contact {
     padding: 10px 20px;
