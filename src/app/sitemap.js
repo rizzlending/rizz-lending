@@ -1,8 +1,11 @@
 import { SITE_URL, ROUTES } from "../data/site";
 import { getBlogPosts, getPageDates } from "@/lib/sanity";
 
-// For routes with no Sanity document (/apply). Bump it when that page changes.
+// For routes with no Sanity document (/apply). Bump a path when that page changes.
 const STATIC_LASTMOD = "2026-10-15";
+const STATIC_LASTMOD_BY_PATH = {
+  "/apply/keysavvy": "2026-12-02",
+};
 
 export default async function sitemap() {
   const posts = (await getBlogPosts()) ?? [];
@@ -12,7 +15,7 @@ export default async function sitemap() {
   return [
     ...ROUTES.map((route) => ({
       url: `${SITE_URL}${route.path === "/" ? "" : route.path}`,
-      lastModified: new Date(updatedAt[route.path === "/" ? "home" : route.path.slice(1)] ?? STATIC_LASTMOD),
+      lastModified: new Date(updatedAt[route.path === "/" ? "home" : route.path.slice(1)] ?? STATIC_LASTMOD_BY_PATH[route.path] ?? STATIC_LASTMOD),
       changeFrequency: "monthly",
       priority: route.priority ?? (route.path === "/" ? 1 : 0.7),
     })),

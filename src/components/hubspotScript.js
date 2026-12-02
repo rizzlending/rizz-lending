@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Script from 'next/script';
 import { usePathname } from 'next/navigation';
 
-const LOAD_NOW = ['/apply', '/contact', '/dealers', '/partners', '/careers'];
+const LOAD_NOW = ['/apply', '/apply/keysavvy', '/contact', '/dealers', '/partners', '/careers'];
 const INTERACTIONS = ['scroll', 'wheel', 'pointerdown', 'touchstart', 'keydown'];
 const DELAY_AFTER_LOAD = 6000;
 
