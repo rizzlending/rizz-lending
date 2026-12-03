@@ -71,6 +71,15 @@ The frame is a normal block here so the page can scroll past it.
     font-weight: 500;
 }
 
+// Official white KeySavvy lockup. The car is taller than the word, so the
+// height is set to put the KeySavvy letters in line with the Rizz wordmark.
+// White artwork, dark hero only.
+.keysavvy-cobrand__logo {
+    display: block;
+    height: 1.8em;
+    width: auto;
+}
+
 .keysavvy-hero__sub {
     font-size: 19px;
     line-height: 1.5;

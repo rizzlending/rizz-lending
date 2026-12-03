@@ -76,20 +76,12 @@ export default function KeySavvyApplyPage() {
         <div className="keysavvy-hero__scrim" />
         <div className="keysavvy-hero__inner max-1400">
           <div className="keysavvy-hero__copy">
-            {/*
-              KEYSAVVY LOGO PLACEHOLDER
-              KeySavvy is set in type until an official logo file is provided.
-              When the asset arrives, replace the KeySavvy span below with it.
-              Do not scrape, hotlink, or redraw a logo from keysavvy.com or any other site.
-              Expected drop-in: public/partners/keysavvy-logo.svg
-              <Image src="/partners/keysavvy-logo.svg" alt="KeySavvy" width={148} height={32} />
-            */}
             <p className="keysavvy-cobrand">
               <span>Rizz Lending</span>
               <span className="keysavvy-cobrand__x" aria-hidden="true">
                 x
               </span>
-              <span>KeySavvy</span>
+              <Image className="keysavvy-cobrand__logo" src="/images/partners/keysavvy-logo-white-horizontal.svg" alt="KeySavvy" width={2542} height={543} unoptimized />
             </p>
             <h1 className="h1">Buy a private-party exotic or luxury car with the financing handled.</h1>
             <p className="keysavvy-hero__sub">Rizz Lending and KeySavvy handle the loan, payment and title.</p>
