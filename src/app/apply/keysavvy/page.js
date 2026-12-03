@@ -34,23 +34,23 @@ export const metadata = {
 
 const STEPS = [
   ['1', 'Start on KeySavvy', 'You or the seller start a transaction on KeySavvy.'],
-  ['2', 'Get pre-qualified', 'Get pre-qualified and approved with Rizz Lending, sign your loan, and Rizz funds the loan into KeySavvy escrow.'],
+  ['2', 'Get pre-qualified', 'Get pre-qualified and approved with Rizz Lending, sign your loan, and Rizz Lending funds the loan directly to KeySavvy.'],
   ['3', 'Take delivery', 'KeySavvy pays the seller, pays off any lien, handles the title transfer and adds Rizz Lending as lienholder. Then you take delivery.'],
 ];
 
 const SAFEGUARDS = [
-  ['Escrow holds the funds', 'Escrow holds the funds until the title is clear. The money does not ride on a wire sent to a stranger.'],
-  ['Ownership is verified', "The seller's ownership is verified before the funds are released."],
+  ['We fund directly to KeySavvy', 'Rizz Lending funds the loan directly to KeySavvy. The money does not ride on a wire sent to a stranger.'],
+  ['Ownership is verified', 'KeySavvy verifies that the seller owns the car.'],
   ['Paperwork is handled', 'Lien payoff and the title and registration paperwork are handled. Rizz Lending is added as lienholder.'],
   ['No prepayment penalty', 'Pay the loan off early. There is no prepayment penalty.'],
 ];
 
 const FAQS = [
   ['Does Rizz finance private-party sales?', 'Yes. Rizz Lending finances private-party sales through KeySavvy.'],
-  ['What does KeySavvy do?', 'KeySavvy runs the private-party transaction. It holds the funds in escrow, pays the seller, pays off any lien, and handles the title transfer and registration. Rizz Lending is added as the lienholder.'],
+  ['What does KeySavvy do?', 'KeySavvy runs the private-party transaction. Rizz Lending funds the loan to KeySavvy, and KeySavvy pays the seller, pays off any lien, and handles the title transfer and registration. Rizz Lending is added as the lienholder.'],
   ['Which vehicles can I finance?', 'Exotic, luxury, collector and high-end vehicles. Bring the specific car and Rizz Lending will look at that example.'],
   ['Does pre-qualifying affect my credit?', 'No. Pre-qualifying is a soft-pull pre-check. It does not affect your credit score.'],
-  ['Who gets paid?', 'Rizz Lending funds the loan into KeySavvy escrow. KeySavvy pays the seller and any lienholder.'],
+  ['Who gets paid?', 'Rizz Lending funds the loan to KeySavvy, and KeySavvy pays the seller, pays off any lien and handles title.'],
 ];
 
 const faqJsonLd = {
@@ -161,8 +161,8 @@ export default function KeySavvyApplyPage() {
         <div className="keysavvy-wrap max-1300">
           <div className="keysavvy-head">
             <p className="eyebrow">Private sale</p>
-            <h2 className="h2 text-balanced">Safer than a wire and a handshake.</h2>
-            <p className="keysavvy-lede">Escrow holds the funds until the title is clear. The seller&apos;s ownership is verified, and the paperwork is handled on the way to delivery.</p>
+            <h2 className="h2 text-balanced">How KeySavvy keeps the sale safe.</h2>
+            <p className="keysavvy-lede">Rizz Lending funds the loan directly to KeySavvy. KeySavvy pays the seller, pays off any lien, and handles the title.</p>
           </div>
           <div className="keysavvy-cards">
             {SAFEGUARDS.map(([title, body]) => (
