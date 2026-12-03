@@ -24,6 +24,7 @@ Vehicles we finance are for personal use only (no rentals, Turo, ride-share, or 
 - [Lease buyout](https://rizzlending.com/lease-buyout): Finance the buyout of an exotic or luxury car you already drive.
 - [Where we lend](https://rizzlending.com/check-availability): State-by-state availability map.
 - [Apply](https://rizzlending.com/apply): Start a secure application.
+- [KeySavvy private sale financing](https://rizzlending.com/apply/keysavvy): Finance a private-party exotic or luxury car bought through KeySavvy. Rizz Lending handles the loan. KeySavvy handles payment and title. The pre-check is a soft pull.
 - [About Rizz Lending](https://rizzlending.com/about): Built by people who drive these cars.
 - [Dealer partners](https://rizzlending.com/dealers): Financing partner program for exotic and luxury dealers.
 - [Auction and marketplace partners](https://rizzlending.com/partners): Financing for buyers on auction and marketplace platforms.
