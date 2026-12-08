@@ -109,6 +109,45 @@ export function whenConsentKnown(cb, timeoutMs = 1500) {
   };
 }
 
+// Credit App Center reads hubspotutk off the iframe URL when the frame first
+// loads. HubSpot's tracking script sets that cookie asynchronously, and on a
+// fresh visit it often lands after /apply would otherwise point the frame at
+// the application. Poll until it exists. If the script is blocked, give up so
+// the form still loads. Returns a cleanup function.
+const HUTK_POLL_MS = 250;
+const HUTK_TIMEOUT_MS = 3000;
+
+export function whenHubspotUtk(cb, { intervalMs = HUTK_POLL_MS, timeoutMs = HUTK_TIMEOUT_MS } = {}) {
+  if (typeof window === 'undefined') return () => {};
+  let done = false;
+  let interval;
+  let timer;
+  const finish = (value) => {
+    if (done) return;
+    done = true;
+    clearInterval(interval);
+    clearTimeout(timer);
+    cb(value);
+  };
+  const existing = readCookie('hubspotutk');
+  if (existing) {
+    finish(existing);
+    return () => {
+      done = true;
+    };
+  }
+  interval = setInterval(() => {
+    const value = readCookie('hubspotutk');
+    if (value) finish(value);
+  }, intervalMs);
+  timer = setTimeout(() => finish(readCookie('hubspotutk')), timeoutMs);
+  return () => {
+    done = true;
+    clearInterval(interval);
+    clearTimeout(timer);
+  };
+}
+
 /** The UTMs from the first visit that had any. Saved once, never overwritten. Nothing is read or stored after an opt-out. */
 export function getFirstTouchUtms() {
   if (utmConsentDenied()) return {};
