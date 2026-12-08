@@ -9,6 +9,7 @@ import SalInit from '@/components/salInit';
 import UtmCapture from '@/components/utmCapture';
 import MetaPixel from '@/components/metaPixel';
 import HubspotScript from '@/components/hubspotScript';
+import GoogleAdsGate from '@/components/googleAdsGate';
 import JsonLd from '@/components/jsonLd';
 import { siteJsonLd } from '@/lib/jsonLd';
 
@@ -47,10 +48,17 @@ const HUBSPOT_REGION = process.env.NEXT_PUBLIC_HUBSPOT_REGION?.trim() || 'na1';
 const HUBSPOT_SCRIPT_HOST = HUBSPOT_REGION === 'na1' ? 'js.hs-scripts.com' : `js-${HUBSPOT_REGION}.hs-scripts.com`;
 const HUBSPOT_BANNER_HOST = HUBSPOT_REGION === 'na1' ? 'js.hs-banner.com' : `js-${HUBSPOT_REGION}.hs-banner.com`;
 
-// Google Ads, loaded directly rather than through the client's GTM container —
-// see the note in src/lib/tracking.js for why. `config` here is what sets the
-// _gcl_* cookies that carry the ad click ID to application.rizzlending.com; the
-// conversion itself is fired from src/app/thank-you/page.js.
+// Google Ads and GA4, loaded directly rather than through the client's GTM
+// container — see the note in src/lib/tracking.js for why. They share the
+// dataLayer and gtag() defined in CONSENT_SCRIPT, but not one library request:
+// gtag/js?id=AW and gtag/js?id=G- are separate containers, and configuring the
+// second id makes the first container fetch it. GA4 stays on the immediate
+// lazyOnload loader (one config, plus the page_view GA4 sends on a client-side
+// route change). The Ads config is held by GoogleAdsGate until the first
+// scroll, pointer, key, or touch, or 6s after load, which is what writes the
+// _gcl_* cookies. Calls made before that — including the /thank-you conversion
+// — stay queued on gtag() and still send; a gclid in the URL is read directly
+// and does not wait for the cookie.
 const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
 const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID;
 const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
@@ -92,8 +100,9 @@ export default async function RootLayout({ children }) {
           {HUBSPOT_PORTAL_ID && <script id={`cookieBanner-${HUBSPOT_PORTAL_ID}`} src={`https://${HUBSPOT_BANNER_HOST}/v2/${HUBSPOT_PORTAL_ID}/banner.js`} defer data-cookieconsent="ignore" data-hs-ignore="true" data-loader="hs-scriptloader" data-hsjs-portal={HUBSPOT_PORTAL_ID} data-hsjs-env="prod" data-hsjs-hublet={HUBSPOT_REGION} />}
           {GOOGLE_ADS_ID && (
             <>
-              <Script id="gtag-loader" src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`} strategy="lazyOnload" />
-              <Script id="gtag-init" strategy="afterInteractive">{`gtag('js',new Date());gtag('config','${GOOGLE_ADS_ID}');${GA4_ID ? `gtag('config','${GA4_ID}');` : ''}`}</Script>
+              {GA4_ID && <Script id="gtag-ga4" src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`} strategy="lazyOnload" />}
+              <Script id="gtag-init" strategy="afterInteractive">{`gtag('js',new Date());${GA4_ID ? `gtag('config','${GA4_ID}');` : ''}`}</Script>
+              <GoogleAdsGate id={GOOGLE_ADS_ID} loadScript={!GA4_ID} />
             </>
           )}
           {/* HubSpot tracking script. It sets the `hubspotutk` cookie, which the
