@@ -30,5 +30,11 @@ export default function HubspotScript({ src }) {
     };
   }, [load]);
 
-  return load ? <Script id="hs-script-loader" src={src} strategy="lazyOnload" async defer /> : null;
+  // /apply has to read hubspotutk within a few seconds of hydration, before the
+  // application iframe is given a src. lazyOnload waits for the load event and
+  // then idle time, which is often after that window. afterInteractive preloads
+  // the tracking script during render and runs it as soon as hydration starts.
+  // Every other page stays on lazyOnload.
+  const strategy = pathname === '/apply' ? 'afterInteractive' : 'lazyOnload';
+  return load ? <Script id="hs-script-loader" src={src} strategy={strategy} async defer /> : null;
 }

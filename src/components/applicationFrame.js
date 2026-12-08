@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { getFbclid, getUtms, readCookie, whenConsentKnown, withGclid } from '@/lib/tracking';
+import { getFbclid, getUtms, readCookie, whenConsentKnown, whenHubspotUtk, withGclid } from '@/lib/tracking';
 
 // `embed=true` makes CreditAppCenter drop its own logo bar and footer, leaving
 // just the form for the site header to sit above.
@@ -12,18 +12,41 @@ export default function ApplicationFrame() {
   // The src is set once, after hydration, with the click ID already in it.
   // Server-rendering a src and swapping it afterwards would load the
   // application twice, so the iframe renders without one and the effect fills it in.
-  // It waits for the consent answer so UTMs are left out after an opt-out.
+  // Consent and the HubSpot cookie are waited on together: UTMs stay off after
+  // an opt-out, and the frame is not pointed at Credit App Center until
+  // hubspotutk exists or the cookie wait times out (so a blocked script still
+  // gets a form). Whichever finishes last releases the frame.
   const frameRef = useRef(null);
-  useEffect(
-    () =>
-      whenConsentKnown(() => {
-        if (!frameRef.current) return;
-        const url = new URL(withGclid(APPLICATION_URL));
-        Object.entries({ fbclid: getFbclid(), ...getUtms(), hubspotutk: readCookie('hubspotutk') }).forEach(([key, value]) => value && url.searchParams.set(key, value));
-        frameRef.current.src = url.toString();
-      }),
-    [],
-  );
+  useEffect(() => {
+    let consentReady = false;
+    let hutkSettled = false;
+    let hutk;
+    let assigned = false;
+
+    const assign = () => {
+      if (assigned || !consentReady || !hutkSettled || !frameRef.current || frameRef.current.getAttribute('src')) return;
+      assigned = true;
+      const url = new URL(withGclid(APPLICATION_URL));
+      Object.entries({ fbclid: getFbclid(), ...getUtms(), hubspotutk: hutk || readCookie('hubspotutk') }).forEach(([key, value]) => value && url.searchParams.set(key, value));
+      frameRef.current.src = url.toString();
+    };
+
+    const cancelConsent = whenConsentKnown(() => {
+      consentReady = true;
+      assign();
+    });
+    const cancelUtk = whenHubspotUtk((value) => {
+      hutkSettled = true;
+      hutk = value;
+      assign();
+    });
+
+    return () => {
+      assigned = true;
+      cancelConsent();
+      cancelUtk();
+    };
+  }, []);
 
   useEffect(() => {
     function handleMessage(event) {
