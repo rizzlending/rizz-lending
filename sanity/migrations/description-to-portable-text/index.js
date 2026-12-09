@@ -2,7 +2,7 @@ import {at, defineMigration, set} from 'sanity/migrate'
 import {plainTextToBlocks} from '../../lib/plainTextToBlocks'
 
 // Converts legacy string descriptions to paragraphs so the link editor opens
-// directly. Does not change wording, and does not touch `body` or
+// directly. Does not change wording, and does not touch `body`, `bio`, or
 // `richDescription` (those still win on the site when they are set).
 //
 // Not run against production in this change. From the `sanity/` directory:
@@ -26,7 +26,7 @@ function descriptionPatches(doc) {
     const blockPath = ['pageBuilder', {_key: block._key}]
 
     if (
-      block._type === 'highlightsBlock' &&
+      (block._type === 'highlightsBlock' || block._type === 'leadershipStoryBlock') &&
       typeof block.description === 'string' &&
       block.description.trim()
     ) {
@@ -35,7 +35,8 @@ function descriptionPatches(doc) {
 
     if (block._type === 'iconCardsBlock' && Array.isArray(block.cards)) {
       for (const card of block.cards) {
-        if (!card?._key || typeof card.description !== 'string' || !card.description.trim()) continue
+        if (!card?._key || typeof card.description !== 'string' || !card.description.trim())
+          continue
         patches.push(
           at(
             [...blockPath, 'cards', {_key: card._key}, 'description'],
@@ -50,7 +51,8 @@ function descriptionPatches(doc) {
 }
 
 export default defineMigration({
-  title: 'Convert highlights and icon-card descriptions from plain text to paragraphs',
+  title:
+    'Convert highlights, leadership-story, and icon-card descriptions from plain text to paragraphs',
   documentTypes: ['page'],
   migrate: {
     document(doc) {

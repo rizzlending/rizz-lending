@@ -1,5 +1,16 @@
+import { PortableText } from 'next-sanity';
+import { proseComponents } from '@/components/prose';
+
+const linkedDescriptionComponents = {
+  block: {
+    normal: ({ children }) => <p className="pre-line">{children}</p>,
+  },
+  marks: proseComponents.marks,
+};
+
 export default function LeadershipStoryBlock({ eyebrow, heading, description, card }) {
   const hasCard = card && (card.eyebrow || card.name || card.bio);
+  const hasLinkedDescription = Array.isArray(description) && description.length > 0;
 
   return (
     <section className="leadership-story p30 py70 flex justify-center bg-silk text-ink-dim">
@@ -9,7 +20,15 @@ export default function LeadershipStoryBlock({ eyebrow, heading, description, ca
             {eyebrow && <span className="eyebrow">{eyebrow}</span>}
             {heading && <h2 className="h2 text-carbon">{heading}</h2>}
           </div>
-          {description && <p className={`pre-line fade--in${hasCard ? '' : ' max-600'}`} data-sal>{description}</p>}
+          {typeof description === 'string' ? (
+            description && <p className={`pre-line fade--in${hasCard ? '' : ' max-600'}`} data-sal>{description}</p>
+          ) : (
+            hasLinkedDescription && (
+              <div className={`flex flex-col gap-15 fade--in inline-text${hasCard ? '' : ' max-600'}`} data-sal>
+                <PortableText value={description} components={linkedDescriptionComponents} />
+              </div>
+            )
+          )}
         </div>
         {hasCard && (
           <div className="flex-1 pl50 m-pl0">

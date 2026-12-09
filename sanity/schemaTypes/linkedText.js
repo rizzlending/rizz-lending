@@ -14,8 +14,9 @@ function linkedTextMember() {
   })
 }
 
-// Paragraphs plus a link annotation. Accepts a legacy string so existing
-// copy stays editable in Studio until an editor converts that field.
+// Paragraphs plus a link annotation. Existing copy is still a plain string.
+// rule.skip() drops the built-in Array type check, which custom() does not
+// replace, so those strings can be published. Portable Text still validates.
 export function linkedTextField({name, description, group}) {
   return defineField({
     name,
@@ -28,7 +29,7 @@ export function linkedTextField({name, description, group}) {
       input: LinkedTextInput,
     },
     validation: (rule) =>
-      rule.custom((value) => {
+      rule.skip().custom((value) => {
         if (value == null || typeof value === 'string' || Array.isArray(value)) return true
         return 'Enter text'
       }),
