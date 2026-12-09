@@ -6,6 +6,12 @@ a {
   color: inherit;
 }
 
+// Inline links in page-builder descriptions. Same color and underline as .blog-post-body a.
+.inline-text a {
+  color: var(--flame-text);
+  text-decoration: underline;
+}
+
 .link {
   text-decoration: none;
 }

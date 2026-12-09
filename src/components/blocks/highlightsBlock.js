@@ -1,21 +1,30 @@
 import { PortableText } from 'next-sanity';
 import { proseComponents } from '@/components/prose';
 
+// Blank-line split matches sanity/lib/plainTextToBlocks.js.
 function paragraphs(text) {
   if (!text || typeof text !== 'string') return [];
   return text.split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
 }
 
+const linkedDescriptionComponents = {
+  block: {
+    normal: ({ children }) => <p className="pre-line">{children}</p>,
+  },
+  marks: proseComponents.marks,
+};
+
 export default function HighlightsBlock({ eyebrow, heading, description, body, items }) {
   const hasItems = items?.length > 0;
   const prose = paragraphs(description);
+  const hasLinkedDescription = Array.isArray(description) && description.length > 0;
   const hasRich = body?.length > 0;
 
   return (
     <section className="p30 py70 text-silk-dim">
       <div className="flex justify-center max-1400 ma">
         <div className="flex flex-col gap-40 w-100">
-          {(eyebrow || heading || hasRich || prose.length > 0) && (
+          {(eyebrow || heading || hasRich || prose.length > 0 || hasLinkedDescription) && (
             <div className="flex flex-col gap-15">
               <div className="flex flex-col gap-10 fade--in" data-sal>
                 {eyebrow && <span className="eyebrow">{eyebrow}</span>}
@@ -25,14 +34,18 @@ export default function HighlightsBlock({ eyebrow, heading, description, body, i
                 <div className="prose-measure prose-rich fade--in" data-sal>
                   <PortableText value={body} components={proseComponents} />
                 </div>
+              ) : prose.length > 0 ? (
+                <div className="prose-measure flex flex-col gap-15 fade--in" data-sal>
+                  {prose.map((paragraph, index) => (
+                    <p className="pre-line" key={index}>
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
               ) : (
-                prose.length > 0 && (
-                  <div className="prose-measure flex flex-col gap-15 fade--in" data-sal>
-                    {prose.map((paragraph, index) => (
-                      <p className="pre-line" key={index}>
-                        {paragraph}
-                      </p>
-                    ))}
+                hasLinkedDescription && (
+                  <div className="prose-measure flex flex-col gap-15 fade--in inline-text" data-sal>
+                    <PortableText value={description} components={linkedDescriptionComponents} />
                   </div>
                 )
               )}

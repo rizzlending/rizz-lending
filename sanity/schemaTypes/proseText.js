@@ -1,9 +1,10 @@
 import {defineArrayMember, defineField} from 'sanity'
-import {LinkIcon} from '@sanity/icons/Link'
+import {linkAnnotation} from './linkAnnotation'
 
-// Portable Text with an internal page reference or a URL. Reused by the rich
-// text block and by the optional fields on existing prose blocks, so inline
-// links can be added without changing the plain-text fields already in use.
+// Portable Text with an internal page or blog-post reference, or a URL.
+// Reused by the rich text block and by the optional fields on existing prose
+// blocks. Description fields that need links use linkedText instead, so the
+// plain-text values already stored there stay valid.
 export const proseTextMember = defineArrayMember({
   type: 'block',
   styles: [
@@ -20,53 +21,7 @@ export const proseTextMember = defineArrayMember({
       {title: 'Strong', value: 'strong'},
       {title: 'Emphasis', value: 'em'},
     ],
-    annotations: [
-      {
-        name: 'link',
-        type: 'object',
-        title: 'Link',
-        icon: LinkIcon,
-        fields: [
-          defineField({
-            name: 'linkType',
-            title: 'Link type',
-            type: 'string',
-            options: {
-              list: [
-                {title: 'Page', value: 'page'},
-                {title: 'URL', value: 'external'},
-              ],
-              layout: 'radio',
-            },
-            initialValue: 'external',
-          }),
-          defineField({
-            name: 'page',
-            title: 'Page',
-            type: 'reference',
-            to: [{type: 'page'}],
-            hidden: ({parent}) => parent?.linkType !== 'page',
-            validation: (rule) =>
-              rule.custom((value, context) => {
-                if (context.parent?.linkType === 'page' && !value) return 'Choose a page'
-                return true
-              }),
-          }),
-          defineField({
-            name: 'href',
-            title: 'URL',
-            type: 'string',
-            description: 'A site path (/lease-buyout, /#calculator) or a full https URL.',
-            hidden: ({parent}) => parent?.linkType !== 'external',
-            validation: (rule) =>
-              rule.custom((value, context) => {
-                if (context.parent?.linkType === 'external' && !value) return 'Add a URL'
-                return true
-              }),
-          }),
-        ],
-      },
-    ],
+    annotations: [linkAnnotation()],
   },
 })
 
