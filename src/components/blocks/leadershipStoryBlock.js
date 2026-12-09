@@ -14,7 +14,7 @@ export default function LeadershipStoryBlock({ eyebrow, heading, description, ca
 
   return (
     <section className="leadership-story p30 py70 flex justify-center bg-silk text-ink-dim">
-      <div className="flex align-start space-between m-flex-col m-gap-40 max-1400 ma">
+      <div className={`flex align-start space-between m-flex-col m-gap-40 max-1400 ma${hasCard ? '' : ' leadership-story__inner--solo'}`}>
         <div className="flex-1 flex flex-col gap-15">
           <div className="flex flex-col gap-10 fade--in" data-sal>
             {eyebrow && <span className="eyebrow">{eyebrow}</span>}

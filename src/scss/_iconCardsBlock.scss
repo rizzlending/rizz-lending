@@ -1,3 +1,25 @@
 /*--------------------------------------------------------------
 ## Icon Cards Block Styling
 --------------------------------------------------------------*/
+
+// Cards with long, multi-paragraph text (About page bios): readable body size,
+// and a container that matches the solo leadership story so both line up.
+.icon-cards--long {
+  > div {
+    width: 100%;
+    max-width: 1240px;
+  }
+
+  .card .prose-rich,
+  .card p.inline-text {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+}
+
+// Leadership story with no side card: same container width as the long icon
+// cards, so the story and the Leadership section start at the same left edge.
+.leadership-story__inner--solo {
+  width: 100%;
+  max-width: 1240px;
+}
