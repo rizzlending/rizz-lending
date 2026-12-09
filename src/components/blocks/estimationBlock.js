@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import ApplyNow from '../applyNow';
+import AmountInput from '../amountInput';
 
 function monthlyPayment(principal, months, apr) {
   const i = apr / 12;
@@ -71,10 +72,10 @@ function Calculator({ calcEyebrow, calcHeading, minFinanced, maxFinanced, financ
       </div>
       <div className="flex flex-col gap-15">
         <div className="flex flex-col gap-5">
-          <label className="flex space-between" htmlFor="estimator-amount">
-            <p className="f-12 text-ink-dim uppercase weight-600">Amount Financed</p>
-            <p className="text-flame f-14 weight-900">{fmtUSD(financed)}</p>
-          </label>
+          <div className="flex space-between align-center gap-10">
+            <label className="f-12 text-ink-dim uppercase weight-600" htmlFor="estimator-amount">Amount Financed</label>
+            <AmountInput value={financed} min={minFinanced} max={maxFinanced} onChange={setFinanced} />
+          </div>
           <input className="" id="estimator-amount" type="range" min={minFinanced} max={maxFinanced} step="5000" value={financed} onChange={(e) => setFinanced(Number(e.target.value))} />
         </div>
         <div className="flex flex-col gap-10">
