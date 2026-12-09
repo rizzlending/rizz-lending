@@ -1,5 +1,6 @@
 import {defineField, defineType} from 'sanity'
 import {UsersIcon} from '@sanity/icons/Users'
+import {linkedTextField} from '../linkedText'
 
 export const leadershipStoryBlockType = defineType({
   name: 'leadershipStoryBlock',
@@ -21,10 +22,11 @@ export const leadershipStoryBlockType = defineType({
       type: 'string',
       group: 'content',
     }),
-    defineField({
+    linkedTextField({
       name: 'description',
-      type: 'text',
       group: 'content',
+      description:
+        'Paragraphs, with optional links to a page, a blog post, or a URL. Plain text already here stays editable. Convert it when you want to add a link.',
     }),
     defineField({
       name: 'card',
