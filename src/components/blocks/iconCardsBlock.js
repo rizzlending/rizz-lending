@@ -21,6 +21,9 @@ export default function IconCardsBlock({ eyebrow, heading, description, richDesc
   const isSplit = layout === 'split';
   const cardsAreDark = isDark && !isSplit;
   const hasDescription = richDescription?.length > 0 || description;
+  // Long, multi-paragraph cards (like the About page bios) get a readable text size
+  // and a full-width container so they line up with the sections around them.
+  const hasLongCards = hasCards && cards.some((card) => (card.richDescription?.length ?? 0) >= 3 || (Array.isArray(card.description) && card.description.length >= 3));
 
   const content = (eyebrow || heading || hasDescription) && (
     <div className="flex flex-col gap-15">
@@ -75,7 +78,7 @@ export default function IconCardsBlock({ eyebrow, heading, description, richDesc
   }
 
   return (
-    <section className={`icon-cards p30 py70 flex justify-center${isDark ? '' : ' bg-silk text-ink-dim'}`}>
+    <section className={`icon-cards p30 py70 flex justify-center${hasLongCards ? ' icon-cards--long' : ''}${isDark ? '' : ' bg-silk text-ink-dim'}`}>
       <div className="flex flex-col gap-40">
         {content}
         {cardList}
