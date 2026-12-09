@@ -18,7 +18,7 @@ export default async function BlogGrid({ eyebrow, heading, description }) {
               {eyebrow && <span className="eyebrow">{eyebrow}</span>}
               {heading && <h1 className="h2 text-silk">{heading}</h1>}
             </div>
-            {description && <p className="max-600 fade--in" data-sal>{description}</p>}
+            {description && <p className="max-600 t-lead fade--in" data-sal>{description}</p>}
           </div>
         )}
         {hasItems && (
@@ -32,7 +32,7 @@ export default async function BlogGrid({ eyebrow, heading, description }) {
                 <div className="p20 flex flex-col gap-5">
                   {post.category && post.category !== 'Uncategorized' && <span className="text-flame f-12 weight-700">{post.category}</span>}
                   {post.title && <h3 className="h5 text-midnight">{post.title}</h3>}
-                  {post.excerpt && <p className="f-14 text-ink-dim">{post.excerpt}</p>}
+                  {post.excerpt && <p className="t-card text-ink-dim">{post.excerpt}</p>}
                 </div>
               </Link>
             ))}

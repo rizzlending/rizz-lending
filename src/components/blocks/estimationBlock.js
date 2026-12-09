@@ -40,7 +40,7 @@ function Content({ eyebrow, heading, subText, details }) {
           {heading && <h2 className="h2">{heading}</h2>}
         </div>
         {subText && (
-          <p className="fade--in" data-sal>
+          <p className="t-lead fade--in" data-sal>
             {subText}
           </p>
         )}
@@ -52,7 +52,7 @@ function Content({ eyebrow, heading, subText, details }) {
             {details.map((item, i) => (
               <div key={i}>
                 <p className="h5">{item.value}</p>
-                <p className="f-12 text-silk-dim">{item.label}</p>
+                <p className="t-note text-silk-dim">{item.label}</p>
               </div>
             ))}
           </div>

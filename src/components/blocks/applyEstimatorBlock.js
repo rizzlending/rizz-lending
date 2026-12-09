@@ -30,7 +30,7 @@ export default function ApplyEstimatorBlock({ eyebrow, heading, subText, calcEye
               {eyebrow && <span className="eyebrow">{eyebrow}</span>}
               {heading && <h2 className="h2">{heading}</h2>}
             </div>
-            {subText && <p className="text-silk-dim">{subText}</p>}
+            {subText && <p className="text-silk-dim t-lead">{subText}</p>}
           </div>
         )}
         <div className="w-100 max-500 radius-10 bg-silk text-ink-dim p30 flex flex-col gap-20 text-left">

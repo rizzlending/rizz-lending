@@ -76,7 +76,7 @@ export default function DealerFaqFormBlock({ eyebrow, heading, description, item
             <div className="flex flex-col gap-10 fade--in" data-sal>
               {eyebrow && <span className="eyebrow">{eyebrow}</span>}
               {heading && <h2 className="h2 text-carbon">{heading}</h2>}
-              {description && <p>{description}</p>}
+              {description && <p className="t-lead">{description}</p>}
             </div>
           )}
           {hasItems && (
@@ -105,7 +105,7 @@ export default function DealerFaqFormBlock({ eyebrow, heading, description, item
                         if (el) answerRefs.current.set(item._key, el);
                       }}
                     >
-                      <p className="pb20">{item.answer}</p>
+                      <p className="pb20 t-card">{item.answer}</p>
                     </div>
                   </div>
                 );
@@ -117,7 +117,7 @@ export default function DealerFaqFormBlock({ eyebrow, heading, description, item
           <div className="radius-10 bg-shadow p30 flex flex-col gap-20">
             <div className="flex flex-col gap-5">
               {formHeading && <h3 className="h5 text-midnight">{formHeading}</h3>}
-              {formSubtext && <p className="f-14">{formSubtext}</p>}
+              {formSubtext && <p className="t-note">{formSubtext}</p>}
             </div>
             <form className="flex flex-col gap-20" onSubmit={handleSubmit} noValidate>
               <div className="flex gap-15 m-flex-col">

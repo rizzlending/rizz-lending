@@ -27,7 +27,7 @@ function GridPhoto({ item }) {
       {item.photoCaption && (
         <>
           <div className="scrim-b" />
-          <div className="absolute bottom-15 left-15 flex flex-col gap-5 f-14">
+          <div className="absolute bottom-15 left-15 flex flex-col gap-5 t-note">
             <span className="text-silk weight-600">{item.photoCaption}</span>
           </div>
         </>
@@ -58,7 +58,7 @@ export default function PhotoLogoBlock({ _key, eyebrow, heading, description, it
             {heading && <h2 className="h2 text-carbon">{heading}</h2>}
           </div>
           {description && (
-            <p className="fade--in" data-sal>
+            <p className="t-lead fade--in" data-sal>
               {description}
             </p>
           )}

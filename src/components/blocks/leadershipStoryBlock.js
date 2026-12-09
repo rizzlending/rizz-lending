@@ -21,10 +21,10 @@ export default function LeadershipStoryBlock({ eyebrow, heading, description, ca
             {heading && <h2 className="h2 text-carbon">{heading}</h2>}
           </div>
           {typeof description === 'string' ? (
-            description && <p className={`pre-line fade--in${hasCard ? '' : ' max-600'}`} data-sal>{description}</p>
+            description && <p className={`pre-line t-long fade--in${hasCard ? '' : ' max-600'}`} data-sal>{description}</p>
           ) : (
             hasLinkedDescription && (
-              <div className={`flex flex-col gap-15 fade--in inline-text${hasCard ? '' : ' max-600'}`} data-sal>
+              <div className={`flex flex-col gap-15 t-long fade--in inline-text${hasCard ? '' : ' max-600'}`} data-sal>
                 <PortableText value={description} components={linkedDescriptionComponents} />
               </div>
             )
@@ -35,7 +35,7 @@ export default function LeadershipStoryBlock({ eyebrow, heading, description, ca
             <div className="card p30 radius-5 flex flex-col gap-10 bg-carbon border-line m-max-unset">
               {card.eyebrow && <span className="eyebrow">{card.eyebrow}</span>}
               {card.name && <p className="h3 text-silk">{card.name}</p>}
-              {card.bio && <p className="f-14 text-silk-dim">{card.bio}</p>}
+              {card.bio && <p className="t-card text-silk-dim">{card.bio}</p>}
             </div>
           </div>
         )}

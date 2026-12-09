@@ -27,7 +27,7 @@ export default function ContactFormBlock({ formHeading, formSubtext, submitLabel
           {(formHeading || formSubtext) && (
             <div className="flex flex-col gap-5">
               {formHeading && <h1 className="h5 text-midnight">{formHeading}</h1>}
-              {formSubtext && <p className="f-14 text-ink-dim">{linkifyContact(formSubtext)}</p>}
+              {formSubtext && <p className="t-note text-ink-dim">{linkifyContact(formSubtext)}</p>}
             </div>
           )}
           <form className="flex flex-col gap-20" onSubmit={handleSubmit} noValidate>

@@ -6,7 +6,7 @@ import { PortableText } from 'next-sanity';
 
 const descriptionComponents = {
   block: {
-    normal: ({ children }) => <p>{children}</p>,
+    normal: ({ children }) => <p className='t-card'>{children}</p>,
   },
   marks: {
     checklistLink: ({ children, value }) => (
@@ -31,8 +31,8 @@ export default function ChecklistBlock({ items, buttons }) {
                   <Check size={16} strokeWidth={3} />
                 </div>
                 <div className='flex flex-col gap-5'>
-                  {item.heading && <p className='f-display text-midnight weight-700'>{item.heading}</p>}
-                  {item.description && (typeof item.description === 'string' ? <p>{item.description}</p> : <PortableText value={item.description} components={descriptionComponents} />)}
+                  {item.heading && <p className='t-card-title f-display text-midnight weight-700'>{item.heading}</p>}
+                  {item.description && (typeof item.description === 'string' ? <p className='t-card'>{item.description}</p> : <PortableText value={item.description} components={descriptionComponents} />)}
                 </div>
               </div>
             ))}

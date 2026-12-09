@@ -9,7 +9,7 @@ export default function NotFound() {
           <div className="flex flex-col gap-20 align-center">
             <p className="eyebrow">404</p>
             <h1 className="h1">Page not found</h1>
-            <p className="text-silk-dim max-500 text-balanced">The page you&rsquo;re looking for doesn&rsquo;t exist or has moved.</p>
+            <p className="text-silk-dim max-500 text-balanced t-lead">The page you&rsquo;re looking for doesn&rsquo;t exist or has moved.</p>
           </div>
           <div className="flex gap-10">
             <Link className="button-2" href="/">

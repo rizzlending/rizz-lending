@@ -6,7 +6,7 @@ import { resolveHref } from '@/lib/links';
 import { proseComponents } from '../prose';
 
 function cardDescriptionComponents(cardsAreDark) {
-  const className = `inline-text f-14${cardsAreDark ? ' text-silk-dim' : ' text-ink-dim'}`;
+  const className = `inline-text t-card${cardsAreDark ? ' text-silk-dim' : ' text-ink-dim'}`;
   return {
     block: {
       normal: ({ children }) => <p className={className}>{children}</p>,
@@ -32,11 +32,11 @@ export default function IconCardsBlock({ eyebrow, heading, description, richDesc
         {heading && <h2 className={`h2${isDark ? ' text-silk' : ' text-carbon'}`}>{heading}</h2>}
       </div>
       {richDescription?.length > 0 ? (
-        <div className={`prose-rich fade--in${isSplit ? '' : ' max-600'}`} data-sal>
+        <div className={`prose-rich t-lead fade--in${isSplit ? '' : ' max-600'}`} data-sal>
           <PortableText value={richDescription} components={proseComponents} />
         </div>
       ) : (
-        description && <p className={`pre-line fade--in${isSplit ? '' : ' max-600'}`} data-sal>{description}</p>
+        description && <p className={`pre-line t-lead fade--in${isSplit ? '' : ' max-600'}`} data-sal>{description}</p>
       )}
       {isSplit && buttons?.length > 0 && (
         <div className="flex gap-10">
@@ -51,13 +51,13 @@ export default function IconCardsBlock({ eyebrow, heading, description, richDesc
       {cards.map((card) => (
         <div className={`card p30 radius-5 flex flex-col gap-10 m-max-unset${isSplit ? '' : ' max-400'}${cardsAreDark ? ' bg-carbon border-line' : ' bg-white border-line-d'}`} key={card._key}>
           {card.marker && (card.marker === '→' ? <ArrowRight className="marker" size={24} strokeWidth={2.5} /> : <span className="marker">{card.marker}</span>)}
-          {card.heading && <p className={`f-18 f-display weight-700${cardsAreDark ? ' text-silk' : ' text-midnight'}`}>{card.heading}</p>}
+          {card.heading && <p className={`t-card-title f-display weight-700${cardsAreDark ? ' text-silk' : ' text-midnight'}`}>{card.heading}</p>}
           {card.richDescription?.length > 0 ? (
-            <div className={`prose-rich f-14${cardsAreDark ? ' text-silk-dim' : ' text-ink-dim'}`}>
+            <div className={`prose-rich t-card${cardsAreDark ? ' text-silk-dim' : ' text-ink-dim'}`}>
               <PortableText value={card.richDescription} components={proseComponents} />
             </div>
           ) : typeof card.description === 'string' ? (
-            card.description && <p className={`f-14${cardsAreDark ? ' text-silk-dim' : ' text-ink-dim'}`}>{card.description}</p>
+            card.description && <p className={`t-card${cardsAreDark ? ' text-silk-dim' : ' text-ink-dim'}`}>{card.description}</p>
           ) : (
             Array.isArray(card.description) && card.description.length > 0 && <PortableText value={card.description} components={cardDescriptionComponents(cardsAreDark)} />
           )}

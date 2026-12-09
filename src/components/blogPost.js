@@ -46,9 +46,9 @@ export default function BlogPost({ title, excerpt, mainImage, category, author, 
         <div className="flex flex-col gap-15 max-800">
           {category && category !== 'Uncategorized' && <span className="text-flame f-12 weight-700">{category.toUpperCase()}</span>}
           <h1 className="h1">{title}</h1>
-          {excerpt && <p className="text-silk-dim">{excerpt}</p>}
+          {excerpt && <p className="text-silk-dim t-lead">{excerpt}</p>}
           {(author || date) && (
-            <p className="f-14 text-silk-dim">
+            <p className="t-note text-silk-dim">
               {author}
               {author && date ? ' · ' : ''}
               {date}

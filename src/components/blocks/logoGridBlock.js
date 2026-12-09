@@ -33,7 +33,7 @@ export default function LogoGridBlock({ _key, eyebrow, heading, description, log
             {heading && <h2 className="h2 text-center">{heading}</h2>}
           </div>
           {description && (
-            <p className="text-silk-dim text-center fade--in" data-sal>
+            <p className="text-silk-dim text-center t-lead fade--in" data-sal>
               {description}
             </p>
           )}

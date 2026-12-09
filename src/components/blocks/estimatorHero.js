@@ -96,7 +96,7 @@ function Content({ eyebrow, eyebrowColor, heading, subText, buttons, disclaimer,
           {eyebrow && <p className={eyebrowColor === 'light' ? 'eyebrow eyebrow-light' : 'eyebrow eyebrow-orange'}>{eyebrow}</p>}
           <h1 className="h1">{heading && <PortableText value={heading} components={headingComponents} />}</h1>
         </div>
-        {subText && <p className="max-500 text-balanced">{subText}</p>}
+        {subText && <p className="max-500 text-balanced t-lead">{subText}</p>}
       </div>
       <div className="flex flex-col gap-20">
         {buttons?.length > 0 && (
@@ -105,7 +105,7 @@ function Content({ eyebrow, eyebrowColor, heading, subText, buttons, disclaimer,
           </div>
         )}
         {disclaimer && (
-          <div className="f-14 flex gap-10 align-center">
+          <div className="t-note flex gap-10 align-center">
             {showIcon && <Check size={14} strokeWidth={3} color="#7fc98a" />}
             <div className="max-300">
               <PortableText value={disclaimer} components={disclaimerComponents} />

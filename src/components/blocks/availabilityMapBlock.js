@@ -50,11 +50,11 @@ export default function AvailabilityMapBlock({ eyebrow, heading, description, bu
               {eyebrow && <span className="eyebrow">{eyebrow}</span>}
               {heading && <h1 className="h2 text-silk">{heading}</h1>}
             </div>
-            {description && <p className="max-600 text-silk-dim fade--in" data-sal>{description}</p>}
+            {description && <p className="max-600 t-lead text-silk-dim fade--in" data-sal>{description}</p>}
           </div>
         )}
 
-        <div className="flex gap-20 f-14 m-flex-col">
+        <div className="flex gap-20 t-note m-flex-col">
           {STATUS_ORDER.map((status) => (
             <div className="flex align-center gap-10" key={status}>
               <span className={`availability-map__swatch availability-map__swatch--${status}`} />

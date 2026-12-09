@@ -57,8 +57,8 @@ export default function HighlightsBlock({ eyebrow, heading, description, body, i
                 <div className="flex-1 flex flex-col gap-15" key={item._key}>
                   <div className="line-flame" />
                   <div className="flex flex-col gap-10">
-                    {item.heading && <h3 className="f-18 weight-700 text-silk">{item.heading}</h3>}
-                    {item.description && <p className="f-14">{item.description}</p>}
+                    {item.heading && <h3 className="t-card-title weight-700 text-silk">{item.heading}</h3>}
+                    {item.description && <p className="t-card">{item.description}</p>}
                   </div>
                 </div>
               ))}
