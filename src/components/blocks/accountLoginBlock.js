@@ -18,7 +18,7 @@ export default function AccountLoginBlock({ eyebrow, heading, subText, loginHead
             {(loginHeading || loginSubtext) && (
               <div className="flex flex-col gap-5">
                 {loginHeading && <h2 className="h5 weight-700 text-carbon">{loginHeading}</h2>}
-                {loginSubtext && <p className="f-14">{loginSubtext}</p>}
+                {loginSubtext && <p className="t-note">{loginSubtext}</p>}
               </div>
             )}
             <form className="flex flex-col align-start gap-20">
@@ -49,7 +49,7 @@ export default function AccountLoginBlock({ eyebrow, heading, subText, loginHead
               </div>
             )}
           </div>
-          {footerNote && <p className="max-500 text-silk-dim f-14">{footerNote}</p>}
+          {footerNote && <p className="max-500 text-silk-dim t-note">{footerNote}</p>}
         </div>
       </div>
     </section>

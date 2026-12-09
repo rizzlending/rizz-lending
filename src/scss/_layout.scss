@@ -56,6 +56,50 @@
   font-size: 25px;
 }
 
+// Reading-text scale. Leads: hero intros and section intros under headings.
+// Long: multi-paragraph story copy. Card: card, feature and FAQ text.
+// Note: small supporting lines (hero check notes, captions, form subtext).
+.t-lead {
+  font-size: 18px;
+  line-height: 1.6;
+
+  @media (max-width: 768px) {
+    font-size: 17px;
+  }
+}
+
+.t-long {
+  font-size: 18px;
+  line-height: 1.7;
+
+  @media (max-width: 768px) {
+    font-size: 17px;
+  }
+
+  &.flex {
+    gap: 22px;
+  }
+}
+
+.t-card {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.t-card-title {
+  font-size: 20px;
+  line-height: 1.25;
+
+  @media (max-width: 768px) {
+    font-size: 18px;
+  }
+}
+
+.t-note {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
 .f-display {
   font-family: var(--display);
 }

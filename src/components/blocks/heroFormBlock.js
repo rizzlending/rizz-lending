@@ -73,7 +73,7 @@ function Content({ eyebrow, eyebrowColor, heading, subText }) {
         {eyebrow && <p className={eyebrowColor === 'light' ? 'eyebrow eyebrow-light' : 'eyebrow eyebrow-orange'}>{eyebrow}</p>}
         <h1 className="h1">{heading && <PortableText value={heading} components={headingComponents} />}</h1>
       </div>
-      {subText && <p className="max-500 text-balanced">{subText}</p>}
+      {subText && <p className="max-500 text-balanced t-lead">{subText}</p>}
     </div>
   );
 }
@@ -107,7 +107,7 @@ function Form({ formHeading, formSubtext, submitLabel, entityLabel, showEntityTy
       {(formHeading || formSubtext) && (
         <div className="flex flex-col gap-5">
           {formHeading && <h3 className="h5 text-midnight">{formHeading}</h3>}
-          {formSubtext && <p className="f-14 text-ink-dim">{formSubtext}</p>}
+          {formSubtext && <p className="t-note text-ink-dim">{formSubtext}</p>}
         </div>
       )}
       <form className="flex flex-col gap-20" onSubmit={handleSubmit} noValidate>

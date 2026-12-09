@@ -27,7 +27,7 @@ export default function ApplyPage() {
         <p className="softpull-card__sub">It won&apos;t affect your credit score.</p>
       </section>
       <ApplicationFrame />
-      <p className="application-contact f-14">Questions? Call {linkifyContact('801-880-9955')}. Rizz Lending, LLC {linkifyContact('NMLS #2682279')}</p>
+      <p className="application-contact t-note">Questions? Call {linkifyContact('801-880-9955')}. Rizz Lending, LLC {linkifyContact('NMLS #2682279')}</p>
     </main>
   );
 }

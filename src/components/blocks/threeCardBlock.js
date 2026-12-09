@@ -13,7 +13,7 @@ export default function ThreeCardBlock({ eyebrow, heading, description, cards })
               {eyebrow && <span className="eyebrow">{eyebrow}</span>}
               {heading && <h2 className="h2 text-carbon">{heading}</h2>}
             </div>
-            {description && <p className="max-600 fade--in" data-sal>{description}</p>}
+            {description && <p className="max-600 t-lead fade--in" data-sal>{description}</p>}
           </div>
         )}
         {hasCards && (
@@ -27,7 +27,7 @@ export default function ThreeCardBlock({ eyebrow, heading, description, cards })
                     {card.heading && <h3 className="h5 text-midnight">{card.heading}</h3>}
                   </div>
                   <div className="h-100 flex flex-col space-between gap-15">
-                    {card.description && <p className='f-14'>{card.description}</p>}
+                    {card.description && <p className='t-card'>{card.description}</p>}
                     {href && (
                       <span className="text-flame weight-600">
                         {card.link.label || 'Learn more'} <span className="">→</span>

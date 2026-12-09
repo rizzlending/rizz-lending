@@ -13,7 +13,7 @@ export default function TestimonialsBlock({ items }) {
             <div className="flex flex-col gap-10 fade--in" data-sal>
               {item.eyebrow && <span className="eyebrow">{item.eyebrow}</span>}
               {item.quote && <p className="f-20 f-serif text-midnight italic">{item.quote}</p>}
-              {item.attribution && <div className="f-14">{item.attribution}</div>}
+              {item.attribution && <div className="t-note">{item.attribution}</div>}
             </div>
             {item.photo?.asset && (
               <div className="pos-rel ratio-16-10 radius-10 overflow">
@@ -22,7 +22,7 @@ export default function TestimonialsBlock({ items }) {
                 {(item.photoCaption || item.photoSubcaption) && (
                   <>
                     <div className="scrim-b" />
-                    <div className="absolute bottom-15 left-15 flex flex-col gap-5 f-14">
+                    <div className="absolute bottom-15 left-15 flex flex-col gap-5 t-note">
                       {item.photoCaption && <span className="text-silk weight-600">{item.photoCaption}</span>}
                       {item.photoSubcaption && <small className="text-silk-dim">{item.photoSubcaption}</small>}
                     </div>

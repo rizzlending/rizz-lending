@@ -20,7 +20,7 @@ export default function ImageHero({ eyebrow, eyebrowColor, heading, subText, ima
           <div className='flex flex-col gap-5'>
           {eyebrow && <p className={eyebrowColor === 'light' ? 'eyebrow eyebrow-light' : 'eyebrow eyebrow-orange'}>{eyebrow}</p>}
           <h1 className="h1">{heading && <PortableText value={heading} components={headingComponents} />}</h1></div>
-          {subText && <p className="f-18 text-silk-dim max-500 text-balanced">{subText}</p>}
+          {subText && <p className="t-lead text-silk-dim max-500 text-balanced">{subText}</p>}
         </div>
         {hasMedia && (
           <div className="pos-rel ratio-22-9 radius-10 overflow fade--load">

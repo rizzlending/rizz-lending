@@ -56,7 +56,7 @@ export default function LegalBlock({ eyebrow, heading, lastUpdated, items }) {
         <div className="flex flex-col gap-10">
           {eyebrow && <p className="eyebrow">{eyebrow}</p>}
           {heading && <h1 className="h1">{heading}</h1>}
-          {lastUpdated && <p className="f-14 text-silk-dim">Last modified: {lastUpdated}</p>}
+          {lastUpdated && <p className="t-note text-silk-dim">Last modified: {lastUpdated}</p>}
         </div>
         {hasItems && (
           <div className="flex flex-col gap-25">

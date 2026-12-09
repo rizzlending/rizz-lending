@@ -6,7 +6,7 @@ import { PortableText } from 'next-sanity';
 
 const answerComponents = {
   block: {
-    normal: ({ children }) => <p className="pb20">{children}</p>,
+    normal: ({ children }) => <p className="pb20 t-card">{children}</p>,
   },
   marks: {
     faqLink: ({ children, value }) => (
@@ -70,7 +70,7 @@ export default function FaqBlock({ eyebrow, heading, items }) {
                     if (el) answerRefs.current.set(item._key, el);
                   }}
                 >
-                  {typeof item.answer === 'string' ? <p className="pb20">{item.answer}</p> : <PortableText value={item.answer} components={answerComponents} />}
+                  {typeof item.answer === 'string' ? <p className="pb20 t-card">{item.answer}</p> : <PortableText value={item.answer} components={answerComponents} />}
                 </div>
               </div>
             );

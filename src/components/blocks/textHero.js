@@ -72,11 +72,11 @@ export default function TextHero({ eyebrow, eyebrowColor, heading, subText, rich
             <h1 className="h1">{heading && <PortableText value={heading} components={headingComponents} />}</h1>
           </div>
           {richSubText?.length > 0 ? (
-            <div className="max-500 text-balanced prose-rich">
+            <div className="max-500 text-balanced prose-rich t-lead">
               <PortableText value={richSubText} components={proseComponents} />
             </div>
           ) : (
-            subText && <p className="max-500 text-balanced">{subText}</p>
+            subText && <p className="max-500 text-balanced t-lead">{subText}</p>
           )}
         </div>
         <div className="flex flex-col gap-20">
@@ -86,7 +86,7 @@ export default function TextHero({ eyebrow, eyebrowColor, heading, subText, rich
             </div>
           )}
           {disclaimer && (
-            <div className="f-14 flex gap-10 align-center">
+            <div className="t-note flex gap-10 align-center">
               {showIcon && <Check size={14} strokeWidth={3} color="#7fc98a" />}
               <div className="max-300">
                 <PortableText value={disclaimer} components={disclaimerComponents} />

@@ -18,8 +18,8 @@ export default function OpenRolesBlock({ eyebrow, heading, items, note, buttons 
           <div className='grid m-flex m-flex-col'>
             {items.map((item) => (
               <div className='card p30 radius-5 bg-white border-line-d flex flex-col gap-10 m-max-unset' key={item._key}>
-                {item.heading && <p className='f-18 f-display text-midnight weight-700'>{item.heading}</p>}
-                {item.description && <p className='f-14 text-ink-dim'>{item.description}</p>}
+                {item.heading && <p className='t-card-title f-display text-midnight weight-700'>{item.heading}</p>}
+                {item.description && <p className='t-card text-ink-dim'>{item.description}</p>}
               </div>
             ))}
           </div>

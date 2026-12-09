@@ -30,7 +30,7 @@ export default function ThankYouPage() {
               Application received
             </p>
             <h1 className="h1">Thanks, we&rsquo;ve got it.</h1>
-            <p className="text-silk-dim max-500 text-balanced">An advisor is reviewing your application now. Expect to hear from us shortly, usually the same business day.</p>
+            <p className="text-silk-dim max-500 text-balanced t-lead">An advisor is reviewing your application now. Expect to hear from us shortly, usually the same business day.</p>
           </div>
           <div className="flex gap-10">
             <Link className="button-1" href="/">
