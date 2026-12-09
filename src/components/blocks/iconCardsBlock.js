@@ -5,6 +5,16 @@ import ApplyNow from '../applyNow';
 import { resolveHref } from '@/lib/links';
 import { proseComponents } from '../prose';
 
+function cardDescriptionComponents(cardsAreDark) {
+  const className = `inline-text f-14${cardsAreDark ? ' text-silk-dim' : ' text-ink-dim'}`;
+  return {
+    block: {
+      normal: ({ children }) => <p className={className}>{children}</p>,
+    },
+    marks: proseComponents.marks,
+  };
+}
+
 export default function IconCardsBlock({ eyebrow, heading, description, richDescription, quote, richQuote, theme = 'light', layout = 'grid', cards, buttons }) {
   const hasCards = cards?.length > 0;
   const isDark = theme === 'dark';
@@ -43,8 +53,10 @@ export default function IconCardsBlock({ eyebrow, heading, description, richDesc
             <div className={`prose-rich f-14${cardsAreDark ? ' text-silk-dim' : ' text-ink-dim'}`}>
               <PortableText value={card.richDescription} components={proseComponents} />
             </div>
-          ) : (
+          ) : typeof card.description === 'string' ? (
             card.description && <p className={`f-14${cardsAreDark ? ' text-silk-dim' : ' text-ink-dim'}`}>{card.description}</p>
+          ) : (
+            Array.isArray(card.description) && card.description.length > 0 && <PortableText value={card.description} components={cardDescriptionComponents(cardsAreDark)} />
           )}
         </div>
       ))}

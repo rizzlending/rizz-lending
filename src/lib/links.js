@@ -1,6 +1,7 @@
 export function resolveHref(link) {
   if (!link) return null;
   if (link.linkType === 'external') return link.href || null;
+  if (link.linkType === 'post') return link.postSlug ? `/blog/${link.postSlug}` : null;
   if (link.pageSlug) return link.pageSlug === 'home' ? '/' : `/${link.pageSlug}`;
   return link.href || null;
 }

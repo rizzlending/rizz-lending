@@ -1,5 +1,6 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {StarIcon} from '@sanity/icons/Star'
+import {linkedTextField} from '../linkedText'
 import {proseField} from '../proseText'
 
 export const highlightsBlockType = defineType({
@@ -22,12 +23,18 @@ export const highlightsBlockType = defineType({
       type: 'string',
       group: 'content',
     }),
-    defineField({
+    linkedTextField({
       name: 'description',
-      type: 'text',
       group: 'content',
+      description:
+        'Paragraphs, with optional links to a page, a blog post, or a URL. Plain text already here stays editable. Convert it when you want to add a link.',
     }),
-    proseField('body', 'Body', 'Optional. When set, this is shown instead of the plain description and can include links.', 'content'),
+    proseField(
+      'body',
+      'Body',
+      'Optional. When this is set, the site shows it instead of Description. Leave it empty to use Description.',
+      'content',
+    ),
     defineField({
       name: 'items',
       type: 'array',

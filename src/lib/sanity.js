@@ -8,13 +8,29 @@ export const client = createClient({
   useCdn: true,
 });
 
+const linkMark = `_type == "link" => { "pageSlug": page->slug.current, "postSlug": post->slug.current }`;
+
 const rich = (field) => `${field}[]{
   ...,
   markDefs[]{
     ...,
-    _type == "link" => { "pageSlug": page->slug.current }
+    ${linkMark}
   }
 }`;
+
+// Strings pass through. Portable text is expanded so page and blog-post
+// references resolve to site paths. A string index is not a block, so this
+// does not rewrite the plain descriptions already in the dataset.
+const inlineText = (field) => `"${field}": select(
+  ${field}[0]._type == "block" => ${field}[]{
+    ...,
+    markDefs[]{
+      ...,
+      ${linkMark}
+    }
+  },
+  ${field}
+)`;
 
 const PAGE_BUILDER_FIELDS = `pageBuilder[]{
   _key,
@@ -23,7 +39,7 @@ const PAGE_BUILDER_FIELDS = `pageBuilder[]{
   eyebrowColor,
   heading,
   lastUpdated,
-  description,
+  ${inlineText('description')},
   quote,
   subText,
   ${rich('body')},
@@ -72,7 +88,7 @@ const PAGE_BUILDER_FIELDS = `pageBuilder[]{
     eyebrow,
     marker,
     heading,
-    description,
+    ${inlineText('description')},
     ${rich('richDescription')},
     link{ label, linkType, href, "pageSlug": page->slug.current }
   },
