@@ -2,8 +2,21 @@
 ## Highlights Block Styling
 --------------------------------------------------------------*/
 
+// Long-form section copy (highlights and rich text blocks): comfortable reading size,
+// open line spacing and a 760px column. Mobile steps down one pixel.
 .prose-measure {
-  max-width: 720px;
+  max-width: 760px;
+  font-size: 18px;
+  line-height: 1.7;
+
+  @media (max-width: 768px) {
+    font-size: 17px;
+  }
+
+  &.flex,
+  &.prose-rich {
+    gap: 22px;
+  }
 }
 
 .prose-rich {
