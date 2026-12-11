@@ -24,6 +24,7 @@ const SEO = {
   contact: { title: 'Contact Rizz Lending | Exotic Car Financing', description: 'Contact Rizz Lending about exotic or luxury car financing. Call 801-880-9955 to talk with our team of car people. NMLS #2682279.' },
   blog: { title: 'Exotic & Luxury Car Financing Guides | Rizz Lending Blog', description: 'Guides to luxury car financing, exotic car loans and supercar ownership: buying tips, model spotlights and how to finance your next car with confidence.' },
   licenses: { title: 'Licenses & Disclosures | Rizz Lending, NMLS #2682279', description: 'Rizz Lending, LLC (NMLS #2682279) state licenses and registrations, plus regulator contact details and disclosures for borrowers in the states we serve.' },
+  accessibility: { description: 'Rizz Lending aims to meet WCAG 2.1 Level AA. Email support@rizzlending.com if something on the site is hard to use.' },
   ...FINANCING_SEO,
 };
 

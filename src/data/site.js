@@ -33,6 +33,7 @@ export const ROUTES = [
   { path: "/contact", title: "Contact" },
   { path: "/blog", title: "The Rizz Brief" },
   { path: "/privacy-policy", title: "Privacy Policy" },
+  { path: "/accessibility", title: "Accessibility" },
   { path: "/licenses", title: "Licenses & Disclosures" },
 ];
 
@@ -62,6 +63,7 @@ export const BREADCRUMBS = {
   "/contact": [{ name: "Contact", path: "/contact" }],
   "/blog": [{ name: "Blog", path: "/blog" }],
   "/privacy-policy": [{ name: "Privacy Policy", path: "/privacy-policy" }],
+  "/accessibility": [{ name: "Accessibility", path: "/accessibility" }],
   "/licenses": [{ name: "Licenses & Disclosures", path: "/licenses" }],
 };
 

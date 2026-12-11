@@ -36,23 +36,23 @@ export default function ContactFormBlock({ formHeading, formSubtext, submitLabel
                 <label className="form-label" htmlFor="contact-firstname">
                   Your name
                 </label>
-                <input id="contact-firstname" name="firstname" className="form-input" type="text" placeholder="First & last" value={values.firstname} onChange={update('firstname')} aria-invalid={errors.firstname ? 'true' : undefined} />
-                {errors.firstname && <span className="form-error">{errors.firstname}</span>}
+                <input id="contact-firstname" name="firstname" className="form-input" type="text" autoComplete="name" placeholder="First & last" value={values.firstname} onChange={update('firstname')} aria-required="true" aria-invalid={errors.firstname ? 'true' : undefined} aria-describedby={errors.firstname ? 'contact-firstname-error' : undefined} />
+                {errors.firstname && <span id="contact-firstname-error" className="form-error" role="alert">{errors.firstname}</span>}
               </div>
               <div className="flex-1 flex flex-col gap-5">
                 <label className="form-label" htmlFor="contact-email">
                   Email
                 </label>
-                <input id="contact-email" name="email" className="form-input" type="email" placeholder="you@email.com" value={values.email} onChange={update('email')} aria-invalid={errors.email ? 'true' : undefined} />
-                {errors.email && <span className="form-error">{errors.email}</span>}
+                <input id="contact-email" name="email" className="form-input" type="email" autoComplete="email" placeholder="you@email.com" value={values.email} onChange={update('email')} aria-required="true" aria-invalid={errors.email ? 'true' : undefined} aria-describedby={errors.email ? 'contact-email-error' : undefined} />
+                {errors.email && <span id="contact-email-error" className="form-error" role="alert">{errors.email}</span>}
               </div>
             </div>
             <div className="flex flex-col gap-5">
               <label className="form-label" htmlFor="contact-phone">
                 Phone
               </label>
-              <input id="contact-phone" name="phone" className="form-input" type="tel" placeholder="Phone number" value={values.phone} onChange={update('phone')} aria-invalid={errors.phone ? 'true' : undefined} />
-              {errors.phone && <span className="form-error">{errors.phone}</span>}
+              <input id="contact-phone" name="phone" className="form-input" type="tel" autoComplete="tel" placeholder="Phone number" value={values.phone} onChange={update('phone')} aria-required="true" aria-invalid={errors.phone ? 'true' : undefined} aria-describedby={errors.phone ? 'contact-phone-error' : undefined} />
+              {errors.phone && <span id="contact-phone-error" className="form-error" role="alert">{errors.phone}</span>}
             </div>
             <input {...honeypotProps} />
             <div className="flex flex-col gap-10">
@@ -61,7 +61,7 @@ export default function ContactFormBlock({ formHeading, formSubtext, submitLabel
               </label>
               <textarea id="contact-message" name="message" className="form-input" placeholder="How can we help?" value={values.message} onChange={update('message')} />
             </div>
-            {status === 'error' && <p className="form-error">Something went wrong. Please try again or email us directly.</p>}
+            {status === 'error' && <p className="form-error" role="alert">Something went wrong. Please try again or email us directly.</p>}
             {succeeded ? (
               <p className="form-success" role="status">
                 Thanks, we&rsquo;ll be in touch.

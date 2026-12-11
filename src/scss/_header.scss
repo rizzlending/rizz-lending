@@ -58,7 +58,8 @@
     padding-bottom: 5px;
 }
 
-.modal-parent:hover .nav-modal {
+.modal-parent:hover .nav-modal,
+.modal-parent:focus-within:not([data-suppressed]) .nav-modal {
     opacity: 1;
     pointer-events: auto;
 }

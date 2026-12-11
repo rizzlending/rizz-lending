@@ -123,7 +123,7 @@ function Calculator({ calcEyebrow, calcHeading, minFinanced, maxFinanced, financ
     <div className="p30 bg-silk radius-5 flex flex-col gap-20 max-600">
       <div>
         {calcEyebrow && <div className="eyebrow">{calcEyebrow}</div>}
-        {calcHeading && <h3 className="h5 text-midnight">{calcHeading}</h3>}
+        {calcHeading && <h2 className="h5 text-midnight">{calcHeading}</h2>}
       </div>
       <div className="flex flex-col gap-15">
         <div className="flex flex-col gap-5">

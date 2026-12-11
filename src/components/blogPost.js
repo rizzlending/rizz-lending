@@ -2,10 +2,26 @@ import Image from 'next/image';
 import { PortableText } from 'next-sanity';
 import { sanityImage } from '@/lib/image';
 
+// The page title is the only h1. Posts whose body starts at h3 skip a level.
+// Retag that first h3 as an h2 and keep the h3 class, which is what sets the type.
+// Leave a post alone when the next heading is an h4: those h4s are dimmer than
+// h2/h3 in the post stylesheet, so closing the gap would change their color.
+function withPromotedHeading(body) {
+  if (!Array.isArray(body)) return body;
+  const headings = body.filter((block) => block?._type === 'block' && (block.style === 'h2' || block.style === 'h3' || block.style === 'h4'));
+  if (headings[0]?.style !== 'h3' || headings[1]?.style === 'h4') return body;
+  let promoted = false;
+  return body.map((block) => {
+    if (promoted || block?._type !== 'block' || block.style !== 'h3') return block;
+    promoted = true;
+    return { ...block, promoteToH2: true };
+  });
+}
+
 const bodyComponents = {
   block: {
     h2: ({ children }) => <h2 className="h2">{children}</h2>,
-    h3: ({ children }) => <h3 className="h3">{children}</h3>,
+    h3: ({ children, value }) => (value?.promoteToH2 ? <h2 className="h3">{children}</h2> : <h3 className="h3">{children}</h3>),
     h4: ({ children }) => <h4 className="h5">{children}</h4>,
     blockquote: ({ children }) => <blockquote>{children}</blockquote>,
     normal: ({ children }) => <p>{children}</p>,
@@ -41,6 +57,7 @@ export default function BlogPost({ title, excerpt, mainImage, category, author, 
   const imageUrl = mainImage?.asset?.url;
 
   return (
+    <main id="main-content">
     <article className="blog-post bg-midnight text-silk pth">
       <div className="p30 py70 flex justify-center">
         <div className="flex flex-col gap-15 max-800">
@@ -66,9 +83,10 @@ export default function BlogPost({ title, excerpt, mainImage, category, author, 
       )}
       <div className="p30 py70 flex justify-center">
         <div className="blog-post-body max-800 flex flex-col gap-20">
-          <PortableText value={body} components={bodyComponents} />
+          <PortableText value={withPromotedHeading(body)} components={bodyComponents} />
         </div>
       </div>
     </article>
+    </main>
   );
 }
