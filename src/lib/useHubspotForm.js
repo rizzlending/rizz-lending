@@ -60,7 +60,13 @@ export function useHubspotForm({ initialValues, requiredFields = [], formKey }) 
 
     const nextErrors = validate(values);
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) return;
+    if (Object.keys(nextErrors).length > 0) {
+      const firstInvalid = requiredFields.find((field) => nextErrors[field]);
+      const control = firstInvalid ? e.currentTarget.elements.namedItem(firstInvalid) : null;
+      const field = control && typeof control.focus === 'function' ? control : control?.[0];
+      field?.focus?.();
+      return;
+    }
 
     if (inFlightRef.current) return;
     inFlightRef.current = true;

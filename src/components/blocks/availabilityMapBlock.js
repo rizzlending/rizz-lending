@@ -64,6 +64,18 @@ export default function AvailabilityMapBlock({ eyebrow, heading, description, bu
         </div>
 
         <div className="availability-map__wrap" ref={mapRef} onMouseLeave={() => setHover(null)}>
+          <ul className="sr-only" aria-label="Lending availability by state">
+            {Object.entries(STATE_D).map(([abbr, { name }]) => {
+              const entry = statusByAbbr[abbr];
+              const status = entry?.status || 'unavailable';
+              return (
+                <li key={abbr}>
+                  {name}: {STATUS_LABEL[status] || status}
+                  {entry?.note ? ` (${entry.note})` : ''}
+                </li>
+              );
+            })}
+          </ul>
           <svg className="availability-map__svg" viewBox="0 0 960 610" onMouseMove={handleMove}>
             {Object.entries(STATE_D).map(([abbr, { name, d }]) => {
               const status = statusByAbbr[abbr]?.status || 'unavailable';
@@ -71,6 +83,7 @@ export default function AvailabilityMapBlock({ eyebrow, heading, description, bu
                 <path
                   key={abbr}
                   d={d}
+                  role="img"
                   className={`availability-map__state availability-map__state--${status}`}
                   onMouseEnter={handleEnter(abbr, name)}
                   onMouseLeave={handleLeave(abbr)}
