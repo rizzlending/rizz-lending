@@ -23,14 +23,19 @@ export const PERMISSIONS_POLICY = ['camera=(self "https://application.rizzlendin
 //
 // HubSpot script hosts are wildcards because layout.js builds them from
 // NEXT_PUBLIC_HUBSPOT_REGION (na1 → js.hs-scripts.com, anything else →
-// js-<region>.hs-scripts.com). The other hosts were observed on the live site.
+// js-<region>.hs-scripts.com). A `*.example.com` source does not match the
+// apex, so analytics.google.com is listed on its own. fonts.googleapis.com,
+// fonts.gstatic.com, api.hubapi.com, ad.doubleclick.net, forms.hsforms.com
+// and the LinkedIn pixel (snap.licdn.com / px.ads.linkedin.com) are what the
+// deploy preview actually reported. The Netlify preview drawer
+// (app.netlify.com, injected only on *.netlify.app) is intentionally absent.
 const CSP_DIRECTIVES = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://*.hs-scripts.com https://js.hs-scripts.com https://js-na1.hs-scripts.com https://*.hs-banner.com https://js.hs-banner.com https://js.hs-analytics.net https://js.hsadspixel.net https://js.hscollectedforms.net https://static.hsappstatic.net https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://connect.facebook.net",
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://cdn.sanity.io https://track.hubspot.com https://*.hubspot.com https://www.facebook.com https://www.google.com https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://*.g.doubleclick.net https://www.googleadservices.com",
-  "font-src 'self' data:",
-  "connect-src 'self' https://*.hubspot.com https://*.hs-banner.com https://*.hs-analytics.net https://forms.hscollectedforms.net https://*.hscollectedforms.net https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://www.googletagmanager.com https://*.g.doubleclick.net https://www.googleadservices.com https://www.facebook.com https://connect.facebook.net",
+  "script-src 'self' 'unsafe-inline' https://*.hs-scripts.com https://js.hs-scripts.com https://js-na1.hs-scripts.com https://*.hs-banner.com https://js.hs-banner.com https://js.hs-analytics.net https://js.hsadspixel.net https://js.hscollectedforms.net https://static.hsappstatic.net https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://connect.facebook.net https://snap.licdn.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "img-src 'self' data: blob: https://cdn.sanity.io https://track.hubspot.com https://*.hubspot.com https://forms.hsforms.com https://www.facebook.com https://www.google.com https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://*.g.doubleclick.net https://www.googleadservices.com https://px.ads.linkedin.com",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "connect-src 'self' https://*.hubspot.com https://api.hubapi.com https://*.hs-banner.com https://*.hs-analytics.net https://forms.hscollectedforms.net https://*.hscollectedforms.net https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://www.googletagmanager.com https://*.g.doubleclick.net https://ad.doubleclick.net https://www.googleadservices.com https://www.facebook.com https://connect.facebook.net https://px.ads.linkedin.com",
   "media-src 'self' https://cdn.sanity.io",
   'frame-src https://application.rizzlending.com https://td.doubleclick.net https://www.googletagmanager.com',
   "form-action 'self'",
