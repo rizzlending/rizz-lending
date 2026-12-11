@@ -106,7 +106,7 @@ function Form({ formHeading, formSubtext, submitLabel, entityLabel, showEntityTy
     <div className="radius-10 bg-silk p30 flex flex-col gap-20 max-600 w-100">
       {(formHeading || formSubtext) && (
         <div className="flex flex-col gap-5">
-          {formHeading && <h3 className="h5 text-midnight">{formHeading}</h3>}
+          {formHeading && <h2 className="h5 text-midnight">{formHeading}</h2>}
           {formSubtext && <p className="t-note text-ink-dim">{formSubtext}</p>}
         </div>
       )}
@@ -117,16 +117,16 @@ function Form({ formHeading, formSubtext, submitLabel, entityLabel, showEntityTy
               <label className="form-label" htmlFor={`${idPrefix}-company`}>
                 {entityLabel} name
               </label>
-              <input id={`${idPrefix}-company`} name="company" className="form-input" type="text" placeholder="Rizz Motorsports" value={values.company} onChange={update('company')} aria-invalid={errors.company ? 'true' : undefined} />
-              {errors.company && <span className="form-error">{errors.company}</span>}
+              <input id={`${idPrefix}-company`} name="company" className="form-input" type="text" autoComplete="organization" placeholder="Rizz Motorsports" value={values.company} onChange={update('company')} aria-required="true" aria-invalid={errors.company ? 'true' : undefined} aria-describedby={errors.company ? `${idPrefix}-company-error` : undefined} />
+              {errors.company && <span id={`${idPrefix}-company-error`} className="form-error" role="alert">{errors.company}</span>}
             </div>
           )}
           <div className="flex-1 flex flex-col gap-5">
             <label className="form-label" htmlFor={`${idPrefix}-firstname`}>
               Your name
             </label>
-            <input id={`${idPrefix}-firstname`} name="firstname" className="form-input" type="text" placeholder="First & last" value={values.firstname} onChange={update('firstname')} aria-invalid={errors.firstname ? 'true' : undefined} />
-            {errors.firstname && <span className="form-error">{errors.firstname}</span>}
+            <input id={`${idPrefix}-firstname`} name="firstname" className="form-input" type="text" autoComplete="name" placeholder="First & last" value={values.firstname} onChange={update('firstname')} aria-required="true" aria-invalid={errors.firstname ? 'true' : undefined} aria-describedby={errors.firstname ? `${idPrefix}-firstname-error` : undefined} />
+            {errors.firstname && <span id={`${idPrefix}-firstname-error`} className="form-error" role="alert">{errors.firstname}</span>}
           </div>
         </div>
         <div className="flex gap-15 m-flex-col">
@@ -134,15 +134,15 @@ function Form({ formHeading, formSubtext, submitLabel, entityLabel, showEntityTy
             <label className="form-label" htmlFor={`${idPrefix}-email`}>
               Email
             </label>
-            <input id={`${idPrefix}-email`} name="email" className="form-input" type="email" placeholder={entityPlaceholder} value={values.email} onChange={update('email')} aria-invalid={errors.email ? 'true' : undefined} />
-            {errors.email && <span className="form-error">{errors.email}</span>}
+            <input id={`${idPrefix}-email`} name="email" className="form-input" type="email" autoComplete="email" placeholder={entityPlaceholder} value={values.email} onChange={update('email')} aria-required="true" aria-invalid={errors.email ? 'true' : undefined} aria-describedby={errors.email ? `${idPrefix}-email-error` : undefined} />
+            {errors.email && <span id={`${idPrefix}-email-error`} className="form-error" role="alert">{errors.email}</span>}
           </div>
           <div className="flex-1 flex flex-col gap-5">
             <label className="form-label" htmlFor={`${idPrefix}-phone`}>
               Phone
             </label>
-            <input id={`${idPrefix}-phone`} name="phone" className="form-input" type="tel" placeholder="Phone number" value={values.phone} onChange={update('phone')} aria-invalid={errors.phone ? 'true' : undefined} />
-            {errors.phone && <span className="form-error">{errors.phone}</span>}
+            <input id={`${idPrefix}-phone`} name="phone" className="form-input" type="tel" autoComplete="tel" placeholder="Phone number" value={values.phone} onChange={update('phone')} aria-required="true" aria-invalid={errors.phone ? 'true' : undefined} aria-describedby={errors.phone ? `${idPrefix}-phone-error` : undefined} />
+            {errors.phone && <span id={`${idPrefix}-phone-error`} className="form-error" role="alert">{errors.phone}</span>}
           </div>
         </div>
         <input {...honeypotProps} />
@@ -184,7 +184,7 @@ function Form({ formHeading, formSubtext, submitLabel, entityLabel, showEntityTy
           </label>
           <textarea id={`${idPrefix}-message`} name="message" className="form-input" placeholder="Tell us a bit more." value={values.message} onChange={update('message')} />
         </div>
-        {status === 'error' && <p className="form-error">Something went wrong. Please try again or email us directly.</p>}
+        {status === 'error' && <p className="form-error" role="alert">Something went wrong. Please try again or email us directly.</p>}
         {succeeded ? (
           <p className="form-success" role="status">
             Thanks, we&rsquo;ll be in touch.

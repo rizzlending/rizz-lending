@@ -125,15 +125,15 @@ export default function DealerFaqFormBlock({ eyebrow, heading, description, item
                   <label className="form-label" htmlFor="dealer-company">
                     Dealership name
                   </label>
-                  <input id="dealer-company" name="company" className="form-input" type="text" placeholder="Rizz Motorsports" value={values.company} onChange={update('company')} aria-invalid={errors.company ? 'true' : undefined} />
-                  {errors.company && <span className="form-error">{errors.company}</span>}
+                  <input id="dealer-company" name="company" className="form-input" type="text" autoComplete="organization" placeholder="Rizz Motorsports" value={values.company} onChange={update('company')} aria-required="true" aria-invalid={errors.company ? 'true' : undefined} aria-describedby={errors.company ? 'dealer-company-error' : undefined} />
+                  {errors.company && <span id="dealer-company-error" className="form-error" role="alert">{errors.company}</span>}
                 </div>
                 <div className="flex-1 flex flex-col gap-5">
                   <label className="form-label" htmlFor="dealer-firstname">
                     Your name
                   </label>
-                  <input id="dealer-firstname" name="firstname" className="form-input" type="text" placeholder="First & last" value={values.firstname} onChange={update('firstname')} aria-invalid={errors.firstname ? 'true' : undefined} />
-                  {errors.firstname && <span className="form-error">{errors.firstname}</span>}
+                  <input id="dealer-firstname" name="firstname" className="form-input" type="text" autoComplete="name" placeholder="First & last" value={values.firstname} onChange={update('firstname')} aria-required="true" aria-invalid={errors.firstname ? 'true' : undefined} aria-describedby={errors.firstname ? 'dealer-firstname-error' : undefined} />
+                  {errors.firstname && <span id="dealer-firstname-error" className="form-error" role="alert">{errors.firstname}</span>}
                 </div>
               </div>
               <div className="flex gap-15 m-flex-col">
@@ -141,15 +141,15 @@ export default function DealerFaqFormBlock({ eyebrow, heading, description, item
                   <label className="form-label" htmlFor="dealer-email">
                     Email
                   </label>
-                  <input id="dealer-email" name="email" className="form-input" type="email" placeholder="you@dealership.com" value={values.email} onChange={update('email')} aria-invalid={errors.email ? 'true' : undefined} />
-                  {errors.email && <span className="form-error">{errors.email}</span>}
+                  <input id="dealer-email" name="email" className="form-input" type="email" autoComplete="email" placeholder="you@dealership.com" value={values.email} onChange={update('email')} aria-required="true" aria-invalid={errors.email ? 'true' : undefined} aria-describedby={errors.email ? 'dealer-email-error' : undefined} />
+                  {errors.email && <span id="dealer-email-error" className="form-error" role="alert">{errors.email}</span>}
                 </div>
                 <div className="flex-1 flex flex-col gap-5">
                   <label className="form-label" htmlFor="dealer-phone">
                     Phone
                   </label>
-                  <input id="dealer-phone" name="phone" className="form-input" type="tel" placeholder="Phone number" value={values.phone} onChange={update('phone')} aria-invalid={errors.phone ? 'true' : undefined} />
-                  {errors.phone && <span className="form-error">{errors.phone}</span>}
+                  <input id="dealer-phone" name="phone" className="form-input" type="tel" autoComplete="tel" placeholder="Phone number" value={values.phone} onChange={update('phone')} aria-required="true" aria-invalid={errors.phone ? 'true' : undefined} aria-describedby={errors.phone ? 'dealer-phone-error' : undefined} />
+                  {errors.phone && <span id="dealer-phone-error" className="form-error" role="alert">{errors.phone}</span>}
                 </div>
               </div>
               <div className="flex flex-col gap-5">
@@ -191,7 +191,7 @@ export default function DealerFaqFormBlock({ eyebrow, heading, description, item
                 </label>
                 <textarea id="dealer-message" name="message" className="form-input" placeholder="Inventory mix, current lender pain points, etc." value={values.message} onChange={update('message')} />
               </div>
-              {status === 'error' && <p className="form-error">Something went wrong. Please try again or email us directly.</p>}
+              {status === 'error' && <p className="form-error" role="alert">Something went wrong. Please try again or email us directly.</p>}
               {succeeded ? (
                 <p className="form-success" role="status">
                   Thanks, we&rsquo;ll be in touch.

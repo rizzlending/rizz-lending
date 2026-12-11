@@ -35,9 +35,9 @@ export default function Footer({ tagline, socials, columns, legalText }) {
               <div className='flex flex-col gap-15 f-14' key={column._key}>
                 <p className='weight-700 uppercase'>{column.heading}</p>
                 <div className='flex flex-col gap-10'>
-                {column.links?.map((link) => {
+                {column.links?.flatMap((link) => {
                   const href = resolveHref(link) || '#';
-                  return isExternal(href) ? (
+                  const item = isExternal(href) ? (
                     <a className='footer-link text-silk-dim' key={link._key} href={href}>
                       {link.label}
                     </a>
@@ -46,6 +46,13 @@ export default function Footer({ tagline, socials, columns, legalText }) {
                       {link.label}
                     </Link>
                   );
+                  if (href !== '/privacy-policy') return [item];
+                  return [
+                    item,
+                    <Link className='footer-link text-silk-dim' key={`${link._key}-accessibility`} href="/accessibility">
+                      Accessibility
+                    </Link>,
+                  ];
                 })}</div>
               </div>
             ))}
