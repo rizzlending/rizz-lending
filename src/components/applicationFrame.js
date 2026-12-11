@@ -72,7 +72,11 @@ export default function ApplicationFrame() {
 
   return (
     <div className="application-frame">
-      <iframe ref={frameRef} title="Rizz Lending loan application" />
+      {/* Delegates camera and microphone to CreditAppCenter so an ID photo or
+          liveness check can call getUserMedia. The Permissions-Policy header
+          allowlists this origin; without this attribute the iframe still
+          cannot use them. A file-picker upload does not need either one. */}
+      <iframe ref={frameRef} title="Rizz Lending loan application" allow="camera https://application.rizzlending.com; microphone https://application.rizzlending.com" />
     </div>
   );
 }
