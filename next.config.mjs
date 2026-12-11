@@ -1,3 +1,5 @@
+import { SECURITY_HEADERS } from './src/lib/securityHeaders.mjs';
+
 // Pages that existed on the old WordPress site, mapped to their closest match
 // here. These URLs are indexed by Google and used as final URLs by live ads, so
 // they have to keep resolving. Sources match with or without the WordPress
@@ -60,14 +62,10 @@ const LEGACY_POSTS = [
 
 const LEGACY_ARCHIVES = ['/category/:path*', '/tag/:path*', '/author/:path*'];
 
-const SECURITY_HEADERS = [
-  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-  { key: 'X-Content-Type-Options', value: 'nosniff' },
-  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-];
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Drops `x-powered-by: Next.js` from handler responses. CDN files never had it.
+  poweredByHeader: false,
   skipTrailingSlashRedirect: true,
   images: {
     remotePatterns: [
