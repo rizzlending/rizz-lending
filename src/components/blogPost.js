@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { PortableText } from 'next-sanity';
 import { sanityImage } from '@/lib/image';
+import FaqBlock from '@/components/blocks/faqBlock';
 
 // The page title is the only h1. Posts whose body starts at h3 skip a level.
 // Retag that first h3 as an h2 and keep the h3 class, which is what sets the type.
@@ -52,9 +53,10 @@ function formatDate(dateString) {
   return new Date(dateString).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 }
 
-export default function BlogPost({ title, excerpt, mainImage, category, author, publishedAt, body }) {
+export default function BlogPost({ title, excerpt, mainImage, category, author, publishedAt, body, faqs }) {
   const date = formatDate(publishedAt);
   const imageUrl = mainImage?.asset?.url;
+  const faqItems = (faqs ?? []).filter((item) => item?.question && item?.answer);
 
   return (
     <main id="main-content">
@@ -86,6 +88,7 @@ export default function BlogPost({ title, excerpt, mainImage, category, author, 
           <PortableText value={withPromotedHeading(body)} components={bodyComponents} />
         </div>
       </div>
+      {faqItems.length > 0 && <FaqBlock heading="FAQ" items={faqItems} />}
     </article>
     </main>
   );

@@ -32,10 +32,21 @@ export async function generateMetadata({ params }) {
   };
 }
 
+function validFaqs(faqs) {
+  return (faqs ?? [])
+    .map((item) => ({
+      _key: item._key || item.question,
+      question: typeof item.question === 'string' ? item.question.trim() : '',
+      answer: typeof item.answer === 'string' ? item.answer.trim() : '',
+    }))
+    .filter((item) => item.question && item.answer);
+}
+
 export default async function BlogPostPage({ params }) {
   const { slug } = await params;
   const post = await getBlogPost(slug);
   if (!post) notFound();
+  const faqs = validFaqs(post.faqs);
   const url = `${SITE_URL}/blog/${slug}`;
   const breadcrumb = breadcrumbListNode([
     { name: 'Home', path: '/' },
@@ -57,12 +68,24 @@ export default async function BlogPostPage({ params }) {
         mainEntityOfPage: url,
       },
       ...(breadcrumb ? [breadcrumb] : []),
+      ...(faqs.length > 0
+        ? [
+            {
+              '@type': 'FAQPage',
+              mainEntity: faqs.map((item) => ({
+                '@type': 'Question',
+                name: item.question,
+                acceptedAnswer: { '@type': 'Answer', text: item.answer },
+              })),
+            },
+          ]
+        : []),
     ],
   };
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-      <BlogPost {...post} />
+      <BlogPost {...post} faqs={faqs} />
     </>
   );
 }

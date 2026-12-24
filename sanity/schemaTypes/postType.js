@@ -65,6 +65,26 @@ export const postType = defineType({
       ],
     }),
     defineField({
+      name: 'faqs',
+      title: 'FAQs',
+      type: 'array',
+      group: 'content',
+      description: 'Optional questions shown at the end of the post. Leave empty to hide the FAQ section.',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'faq',
+          fields: [
+            defineField({name: 'question', type: 'string', validation: (rule) => rule.required()}),
+            defineField({name: 'answer', type: 'text', validation: (rule) => rule.required()}),
+          ],
+          preview: {
+            select: {title: 'question', subtitle: 'answer'},
+          },
+        }),
+      ],
+    }),
+    defineField({
       name: 'showOnBlog',
       title: 'Show on Blog',
       type: 'boolean',
