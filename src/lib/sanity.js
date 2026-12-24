@@ -147,6 +147,11 @@ const POST_QUERY = groq`*[_type == "post" && slug.current == $slug][0]{
   body[]{
     ...,
     _type == "image" => { "asset": asset->{ url } }
+  },
+  "faqs": faqs[defined(question) && defined(answer) && question != "" && answer != ""]{
+    _key,
+    question,
+    answer
   }
 }`;
 
