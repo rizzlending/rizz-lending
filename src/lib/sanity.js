@@ -1,5 +1,6 @@
 import { createClient, groq } from 'next-sanity';
 import { projectId, dataset, apiVersion } from './sanity-config';
+import { applyApprovedCopy } from './approvedCopy';
 
 export const client = createClient({
   projectId,
@@ -158,7 +159,7 @@ const FOOTER_QUERY = groq`*[_id == "siteLayout"][0].footer->{
 }`;
 
 export function getPage(slug) {
-  return client.fetch(PAGE_QUERY, { slug }, { next: { revalidate: 60 } });
+  return client.fetch(PAGE_QUERY, { slug }, { next: { revalidate: 60 } }).then((page) => applyApprovedCopy(slug, page));
 }
 
 export function getPageDates() {
